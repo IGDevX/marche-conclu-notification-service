@@ -3,19 +3,20 @@ server:
 
 spring:
   application:
-    name: spring-boot-microservice-boilerplate
+    name: notification-service
   profiles:
     active: dev
   config:
     import: "optional:configserver:"
-  datasource:
-    url: "jdbc:postgresql://localhost:5432/mydb"
-    username: myuser
-    password: mypassword
-    driver-class-name: org.postgresql.Driver
-  jpa:
-    hibernate:
-      ddl-auto: update
+  cloud:
+    config:
+      uri: http://config-server:8888
+      fail-fast: true
+      retry:
+        initial-interval: 2000
+        multiplier: 1.5
+        max-interval: 10000
+        max-attempts: 12
 
 eureka:
   client:
